@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tauramena Biodiversidad | Flora</title>
+    <meta name="description" content="Explora la rica flora de Tauramena, Casanare: árboles emblemáticos, plantas medicinales y especies únicas de esta región colombiana">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jungle: {
+                            100: '#e0f2e9',
+                            200: '#b2e0c8',
+                            300: '#7dcca3',
+                            400: '#4db882',
+                            500: '#2e8b57',
+                            600: '#236e45',
+                            700: '#1b5334',
+                            800: '#133d26',
+                            900: '#0b2417',
+                        },
+                        savanna: {
+                            100: '#f8f1e5',
+                            200: '#e8d5b5',
+                            300: '#d9b885',
+                            400: '#c99a55',
+                            500: '#ba7d25',
+                            600: '#95641e',
+                            700: '#704b16',
+                            800: '#4a320f',
+                            900: '#251907',
+                        },
+                        river: {
+                            100: '#e6f2ff',
+                            200: '#b3d7ff',
+                            300: '#80bcff',
+                            400: '#4da1ff',
+                            500: '#1a86ff',
+                            600: '#006bcc',
+                            700: '#005099',
+                            800: '#003566',
+                            900: '#001a33',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .species-card {
+            transition: all 0.3s ease;
+        }
+        
+        .species-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .importance-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .tag-ecological { background-color: #10b981; color: white; }
+        .tag-cultural { background-color: #3b82f6; color: white; }
+        .tag-economic { background-color: #f59e0b; color: white; }
+        .tag-medicinal { background-color: #ef4444; color: white; }
+    </style>
+</head>
+<body class="bg-jungle-50 text-jungle-900">
+    <!-- Navigation -->
+    <nav class="bg-jungle-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i data-feather="leaf" class="text-river-300"></i>
+                    <span class="font-bold text-xl">TauramenaViva</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="px-3 py-2 rounded-md text-white font-medium hover:bg-jungle-600 transition">Inicio</a>
+                    <a href="animales.html" class="px-3 py-2 rounded-md text-white font-medium hover:bg-jungle-600 transition">Animales</a>
+                    <a href="plantas.html" class="px-3 py-2 rounded-md text-white font-medium bg-jungle-600 transition">Plantas</a>
+                </div>
+                <button class="md:hidden focus:outline-none" id="mobile-menu-button">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                    <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-jungle-600">Inicio</a>
+                    <a href="animales.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-jungle-600">Animales</a>
+                    <a href="plantas.html" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-jungle-600">Plantas</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-jungle-800 text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Flora de Tauramena</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto">Explora la extraordinaria diversidad vegetal de los ecosistemas de Tauramena, Casanare</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- Filters -->
+        <div class="mb-12 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-jungle-800">Filtrar especies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-jungle-700 mb-1">Categoría</label>
+                    <select class="w-full rounded-md border-jungle-300 shadow-sm focus:border-jungle-500 focus:ring-jungle-500">
+                        <option>Todas</option>
+                        <option>Árboles</option>
+                        <option>Palmas</option>
+                        <option>Hierbas</option>
+                        <option>Arbustos</option>
+                        <option>Orquídeas</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-jungle-700 mb-1">Importancia</label>
+                    <select class="w-full rounded-md border-jungle-300 shadow-sm focus:border-jungle-500 focus:ring-jungle-500">
+                        <option>Todas</option>
+                        <option>Ecológica</option>
+                        <option>Cultural</option>
+                        <option>Económica</option>
+                        <option>Medicinal</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-jungle-700 mb-1">Ecosistema</label>
+                    <select class="w-full rounded-md border-jungle-300 shadow-sm focus:border-jungle-500 focus:ring-jungle-500">
+                        <option>Todos</option>
+                        <option>Bosques</option>
+                        <option>Sabana</option>
+                        <option>Humedales</option>
+                        <option>Ribereño</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full bg-river-500 hover:bg-river-600 text-white font-medium py-2 px-4 rounded-md transition">
+                        <i data-feather="filter" class="inline mr-2 w-4 h-4"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Species Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Palma Moriche -->
+            <div id="palma-moriche" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/palmamoriche.jpg" alt="Palma moriche" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Palma Moriche</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-ecological">Ecológica</span>
+                            <span class="importance-tag tag-cultural">Cultural</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Mauritia flexuosa</p>
+                    <p class="text-jungle-600 mb-4">Conocida como "el árbol de la vida" por sus múltiples usos en la cultura llanera. Proporciona alimento, refugio y materiales de construcción.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 20-35 m</div>
+                        <div><span class="font-medium">Hábitat:</span> Humedales</div>
+                        <div><span class="font-medium">Frutos:</span> Aguajales</div>
+                        <div><span class="font-medium">Usos:</span> 20+ tradicionales</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Caños y morichales</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yopo -->
+            <div id="yopo" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/yopo.jpg" alt="Yopo" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Yopo</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-cultural">Cultural</span>
+                            <span class="importance-tag tag-medicinal">Medicinal</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Anadenanthera peregrina</p>
+                    <p class="text-jungle-600 mb-4">Árbol sagrado para comunidades indígenas, con usos ceremoniales ancestrales. Sus semillas contienen compuestos psicoactivos utilizados en rituales.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 5-20 m</div>
+                        <div><span class="font-medium">Hábitat:</span> Bosques secos</div>
+                        <div><span class="font-medium">Floración:</span> Anual</div>
+                        <div><span class="font-medium">Usos:</span> Rituales</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Áreas tradicionales</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orquídea Llanera -->
+            <div id="orquidea" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/orquideallanera.jpg" alt="Orquídea llanera" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Orquídea Llanera</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-ecological">Ecológica</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Epidendrum sp.</p>
+                    <p class="text-jungle-600 mb-4">Belleza frágil que adorna los bosques de galería en la región de Tauramena. Importante para polinizadores especializados como ciertas abejas y colibríes.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 20-60 cm</div>
+                        <div><span class="font-medium">Hábitat:</span> Bosques</div>
+                        <div><span class="font-medium">Floración:</span> Estacional</div>
+                        <div><span class="font-medium">Polinizadores:</span> Especializados</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Troncos y ramas</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Árbol del Caucho -->
+            <div id="caucho" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/arboldecaucho.jpg" alt="Árbol del caucho" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Árbol del Caucho</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-economic">Económica</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Hevea brasiliensis</p>
+                    <p class="text-jungle-600 mb-4">Especie introducida que ha formado parte de la economía regional históricamente. Su látex fue ampliamente explotado durante el boom cauchero.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 20-30 m</div>
+                        <div><span class="font-medium">Hábitat:</span> Cultivos</div>
+                        <div><span class="font-medium">Origen:</span> Amazonía</div>
+                        <div><span class="font-medium">Usos:</span> Industrial</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Antiguas haciendas</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sangre de Drago -->
+            <div id="sangre-drago" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/sangrededrago.jpg" alt="Sangre de drago" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Sangre de Drago</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-medicinal">Medicinal</span>
+                            <span class="importance-tag tag-cultural">Cultural</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Croton lechleri</p>
+                    <p class="text-jungle-600 mb-4">Su resina roja es ampliamente usada en medicina tradicional para tratar heridas, úlceras e infecciones. Con propiedades cicatrizantes y antiinflamatorias.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 10-20 m</div>
+                        <div><span class="font-medium">Hábitat:</span> Bosques</div>
+                        <div><span class="font-medium">Resina:</span> Roja intensa</div>
+                        <div><span class="font-medium">Usos:</span> Medicinales</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Bosques secundarios</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guamo -->
+            <div id="guamo" class="species-card bg-white rounded-xl overflow-hidden shadow-md">
+                <img src="./imagenes/guamo.jpg" alt="Guamo" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold">Guamo</h3>
+                        <div class="flex space-x-1">
+                            <span class="importance-tag tag-ecological">Ecológica</span>
+                            <span class="importance-tag tag-economic">Económica</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-jungle-500 italic mb-3">Inga sp.</p>
+                    <p class="text-jungle-600 mb-4">Árbol leguminoso importante para la regeneración de suelos y alimento de fauna silvestre. Sus dulces frutos son consumidos por animales y humanos.</p>
+                    <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                        <div><span class="font-medium">Altura:</span> 5-15 m</div>
+                        <div><span class="font-medium">Hábitat:</span> Variados</div>
+                        <div><span class="font-medium">Frutos:</span> Vainas dulces</div>
+                        <div><span class="font-medium">Fijación:</span> Nitrógeno</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <i data-feather="compass" class="inline mr-1 w-4 h-4 text-river-500"></i>
+                            <span class="text-sm text-jungle-500">Bordes de bosque</span>
+                        </div>
+                        <button class="text-xs bg-jungle-100 hover:bg-jungle-200 text-jungle-800 py-1 px-3 rounded-full transition">
+                            + Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-12 flex justify-center">
+            <nav class="inline-flex rounded-md shadow">
+                <a href="#" class="px-3 py-2 rounded-l-md border border-jungle-300 bg-white text-jungle-500 hover:bg-jungle-50">
+                    <i data-feather="chevron-left" class="w-4 h-4"></i>
+                </a>
+                <a href="#" class="px-4 py-2 border-t border-b border-jungle-300 bg-white text-jungle-500 hover:bg-jungle-50">1</a>
+                <a href="#" class="px-4 py-2 border border-jungle-300 bg-jungle-500 text-white">2</a>
+                <a href="#" class="px-4 py-2 border-t border-b border-jungle-300 bg-white text-jungle-500 hover:bg-jungle-50">3</a>
+                <a href="#" class="px-3 py-2 rounded-r-md border border-jungle-300 bg-white text-jungle-500 hover:bg-jungle-50">
+                    <i data-feather="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+    <!-- Traditional Uses Banner -->
+    <section class="bg-savanna-500 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-4">Conocimiento tradicional y plantas</h2>
+            <p class="max-w-3xl mx-auto mb-6">Las comunidades de Tauramena han utilizado estas plantas por generaciones. Descubre el saber ancestral sobre sus usos medicinales, alimenticios y culturales.</p>
+            <a href="#" class="inline-block bg-jungle-700 hover:bg-jungle-800 text-white font-medium py-2 px-6 rounded-md transition">
+                <i data-feather="book-open" class="inline mr-2 w-4 h-4"></i> Saber tradicional
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-jungle-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i data-feather="leaf" class="mr-2 text-river-300"></i> TauramenaViva
+                    </h3>
+                    <p class="text-jungle-300">
+                        Plataforma educativa sobre la biodiversidad de Tauramena, Casanare.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-jungle-300 hover:text-white">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-jungle-300 hover:text-white">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-jungle-300 hover:text-white">
+                            <i data-feather="twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Explorar</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-jungle-300 hover:text-white">Inicio</a></li>
+                        <li><a href="animales.html" class="text-jungle-300 hover:text-white">Animales</a></li>
+                        <li><a href="plantas.html" class="text-jungle-300 hover:text-white">Plantas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Recursos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-jungle-300 hover:text-white">Guía de especies</a></li>
+                        <li><a href="#" class="text-jungle-300 hover:text-white">Mapas interactivos</a></li>
+                        <li><a href="#" class="text-jungle-300 hover:text-white">Biblioteca virtual</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-jungle-300">
+                        <li class="flex items-start">
+                            <i data-feather="mail" class="mr-2 w-4 h-4 mt-1"></i> info@tauramenaviva.org
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="mr-2 w-4 h-4 mt-1"></i> Tauramena, Casanare, Colombia
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-jungle-800 mt-8 pt-6 text-sm text-jungle-400 text-center">
+                <p>© 2023 TauramenaViva. Todos los derechos reservados.</p>
+                <p class="mt-2">Diseñado con ♥ para la conservación de la biodiversidad.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Feather icons
+        feather.replace();
+    </script>
+</body>
+</html>
